@@ -1,14 +1,23 @@
 #!/bin/bash
-ALLOWED_LOCATIONS=("192.168.24.222")
+ALLOWED_LOCATIONS=("192.168.1.1" "192.168.2.1")
 
-# Loop through ALLOWED_LOCATIONS and check if the current IP is in the list
-# Ping each location and check if the ping is successful
+# Loop through ALLOWED_LOCATIONS and check if we can reach at least one of them.
+# We're only ever on one network at a time, so a single successful ping is enough.
+reachable=false
 for location in "${ALLOWED_LOCATIONS[@]}"; do
-    if ! ping -c 5 $location &> /dev/null; then
-        echo "Ping to $location failed. Exiting."
-        exit 1
+    if ping -c 5 "$location" &> /dev/null; then
+        echo "Ping to $location succeeded."
+        reachable=true
+        break
+    else
+        echo "Ping to $location failed."
     fi
 done
+
+if [ "$reachable" = false ]; then
+    echo "None of the allowed locations are reachable. Exiting."
+    exit 1
+fi
 
 # Check if minutes argument is provided
 if [ $# -eq 1 ] && [[ $1 =~ ^[0-9]+$ ]]; then
