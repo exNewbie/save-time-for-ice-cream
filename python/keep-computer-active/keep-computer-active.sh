@@ -1,5 +1,5 @@
 #!/bin/bash
-ALLOWED_LOCATIONS=("192.168.1.1" "192.168.2.1")
+ALLOWED_LOCATIONS=("192.168.24.1" "192.168.26.1")
 
 # Loop through ALLOWED_LOCATIONS and check if we can reach at least one of them.
 # We're only ever on one network at a time, so a single successful ping is enough.
@@ -38,7 +38,7 @@ else
     # Original infinite loop behavior
     while [ true ]; do
         echo -n "."
-        ./keep-computer-active
+        uv run keep-computer-active.py
         sleep 60
     done
 fi
